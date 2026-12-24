@@ -1,0 +1,27 @@
+{
+    "sources": ["https://docs.fivem.net/docs/server-manual/server-commands/"],
+    "danger": ["add_ace", "add_principal", "quit", "stop", "clientkick"],
+    "commands": [
+        ["add_ace <target> <rule> <value>", "ace"],
+        ["add_principal <target> <name>", "principal"],
+        ["clientkick <id> <reason>", "kick"],
+        ["ensure <resource>", "resource_ensure"],
+        ["quit <reason>", "stop"],
+        ["refresh", "resource_refresh"],
+        ["restart <resource>", "resource_restart"],
+        ["say <message>", "say"],
+        ["start <resource>", "resource_start"],
+        ["status", "status_rconlog"],
+        ["stop <resource>", "resource_stop"]
+    ],
+    "sets": [
+        {"name": "status_rconlog", "icon": "activity", "tone": "plain", "section": "players", "steps": [{"run": "status", "wait": 0}], "fields": []},
+        {"name": "say", "icon": "megaphone", "tone": "accent", "section": "players", "steps": [{"run": "say {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "kick_rconlog", "icon": "user-round-x", "tone": "warn", "section": "players", "steps": [{"run": "clientkick {id} {reason}", "wait": 0}], "fields": [{"key": "id", "type": "text"}, {"key": "reason", "type": "text"}]},
+        {"name": "resource_refresh", "icon": "refresh-cw", "tone": "plain", "section": "server", "steps": [{"run": "refresh", "wait": 0}], "fields": []},
+        {"name": "resource_ensure", "icon": "package-check", "tone": "good", "section": "server", "steps": [{"run": "ensure {resource}", "wait": 0}], "fields": [{"key": "resource", "type": "text"}]},
+        {"name": "resource_restart", "icon": "rotate-ccw", "tone": "warn", "section": "server", "steps": [{"run": "restart {resource}", "wait": 0}], "fields": [{"key": "resource", "type": "text"}]},
+        {"name": "resource_stop", "icon": "package-x", "tone": "bad", "section": "server", "steps": [{"run": "stop {resource}", "wait": 0}], "fields": [{"key": "resource", "type": "text"}]},
+        {"name": "stop", "icon": "power", "tone": "bad", "section": "server", "steps": [{"run": "quit \"{reason}\"", "wait": 0}], "fields": [{"key": "reason", "type": "text", "need": false}], "ask": true}
+    ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": "all",
+  "closing": "commands",
+  "limits": {
+    "buttons": { "type": "number", "min": 0, "max": 200, "default": 0, "unit": "", "none": 0 },
+    "small": { "type": "switch", "default": true }
+  }
+}

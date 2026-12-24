@@ -1,0 +1,31 @@
+{
+    "sources": ["https://github.com/SteamDatabase/GameTracking-CS2/blob/master/DumpSource2/commands.txt", "https://developer.valvesoftware.com/wiki/Developer_console"],
+    "danger": ["map", "changelevel", "banid", "sv_password", "rcon_password", "mp_restartgame", "killserver", "_restart", "host_workshop_map", "host_workshop_collection", "ds_workshop_changelevel"],
+    "commands": [
+        ["changelevel <map>", "map"],
+        ["ds_workshop_changelevel <name>", "workshop_level"],
+        ["exec <file>", "exec"],
+        ["find <word>", "find"],
+        ["host_workshop_collection <id>", "workshop_collection"],
+        ["host_workshop_map <id>", "workshop_map"],
+        ["hostname <name>", "hostname"],
+        ["kickid <id> [reason]", "kick"],
+        ["maps <word>", "maps"],
+        ["mp_restartgame <seconds>", "round"],
+        ["quit", "stop"],
+        ["say <message>", "say"],
+        ["status", "status"],
+        ["status_json", "status"],
+        ["sv_password <password>", "password"]
+    ],
+    "sets": [
+        {"name": "status", "icon": "activity", "tone": "plain", "section": "players", "steps": [{"run": "status", "wait": 0}], "fields": []},
+        {"name": "say", "icon": "megaphone", "tone": "accent", "section": "players", "steps": [{"run": "say {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "kick", "icon": "user-round-x", "tone": "warn", "section": "players", "steps": [{"run": "kickid {id} {reason}", "wait": 0}], "fields": [{"key": "id", "type": "text"}, {"key": "reason", "type": "text", "need": false}]},
+        {"name": "map", "icon": "map", "tone": "accent", "section": "world", "steps": [{"run": "changelevel {map}", "wait": 0}], "fields": [{"key": "map", "type": "text"}]},
+        {"name": "workshop_map", "icon": "map-pin", "tone": "accent", "section": "world", "steps": [{"run": "host_workshop_map {id}", "wait": 0}], "fields": [{"key": "id", "type": "text"}]},
+        {"name": "round", "icon": "rotate-ccw", "tone": "warn", "section": "world", "steps": [{"run": "mp_restartgame {seconds}", "wait": 0}], "fields": [{"key": "seconds", "type": "number", "min": 1, "max": 60, "usual": "5"}]},
+        {"name": "password", "icon": "key-round", "tone": "plain", "section": "server", "steps": [{"run": "sv_password \"{password}\"", "wait": 0}], "fields": [{"key": "password", "type": "text", "need": false}]},
+        {"name": "stop", "icon": "power", "tone": "bad", "section": "server", "steps": [{"run": "quit", "wait": 0}], "fields": [], "ask": true}
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "sources": ["https://github.com/Pryaxis/TShock/blob/general-devel/TShockAPI/Commands.cs"],
+    "danger": ["ban", "off", "kick", "user", "group", "whitelist"],
+    "commands": [
+        ["ban", "ban"],
+        ["broadcast <message>", "say"],
+        ["group", "group"],
+        ["kick <player> [reason]", "kick"],
+        ["off", "stop"],
+        ["playing", "list"],
+        ["save", "save"],
+        ["say <message>", "say"],
+        ["user", "user"],
+        ["whitelist", "whitelist"],
+        ["who", "list"]
+    ],
+    "sets": [
+        {"name": "list", "icon": "users-round", "tone": "plain", "section": "players", "steps": [{"run": "who", "wait": 0}], "fields": []},
+        {"name": "say", "icon": "megaphone", "tone": "accent", "section": "players", "steps": [{"run": "broadcast {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "kick", "icon": "user-round-x", "tone": "warn", "section": "players", "steps": [{"run": "kick \"{player}\" \"{reason}\"", "wait": 0}], "fields": [{"key": "player", "type": "player"}, {"key": "reason", "type": "text", "need": false}]},
+        {"name": "save", "icon": "save", "tone": "good", "section": "server", "steps": [{"run": "save", "wait": 0}], "fields": []},
+        {"name": "stop", "icon": "power", "tone": "bad", "section": "server", "steps": [{"run": "off", "wait": 0}], "fields": [], "ask": true}
+    ]
+}

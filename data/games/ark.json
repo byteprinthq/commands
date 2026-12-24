@@ -1,0 +1,31 @@
+{
+    "sources": ["https://ark.wiki.gg/wiki/Console_commands"],
+    "danger": ["banplayer", "destroywilddinos", "destroyall", "allowplayertojoinnocheck"],
+    "commands": [
+        ["AllowPlayerToJoinNoCheck <id>", "nocheck_add"],
+        ["BanPlayer <id>", "ban"],
+        ["Broadcast <message>", "say"],
+        ["DisallowPlayerToJoinNoCheck <id>", "nocheck_remove"],
+        ["DestroyWildDinos", "wild"],
+        ["DoExit", "stop_now"],
+        ["GetChat", "chat_read"],
+        ["GetGameLog", "log_read"],
+        ["KickPlayer <id>", "kick"],
+        ["ListPlayers", "list"],
+        ["SaveWorld", "save"],
+        ["ServerChat <message>", "chat"],
+        ["SetTimeOfDay <time>", "time_set"],
+        ["UnbanPlayer <id>", "pardon"]
+    ],
+    "sets": [
+        {"name": "list", "icon": "users-round", "tone": "plain", "section": "players", "steps": [{"run": "ListPlayers", "wait": 0}], "fields": []},
+        {"name": "say", "icon": "megaphone", "tone": "accent", "section": "players", "steps": [{"run": "Broadcast {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "chat", "icon": "message-square", "tone": "plain", "section": "players", "steps": [{"run": "ServerChat {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "kick", "icon": "user-round-x", "tone": "warn", "section": "players", "steps": [{"run": "KickPlayer {id}", "wait": 0}], "fields": [{"key": "id", "type": "text"}]},
+        {"name": "ban", "icon": "gavel", "tone": "bad", "section": "players", "steps": [{"run": "BanPlayer {id}", "wait": 0}], "fields": [{"key": "id", "type": "text"}]},
+        {"name": "day", "icon": "sun", "tone": "plain", "section": "world", "steps": [{"run": "SetTimeOfDay 12:00:00", "wait": 0}], "fields": []},
+        {"name": "wild", "icon": "paw-print", "tone": "warn", "section": "world", "steps": [{"run": "DestroyWildDinos", "wait": 0}], "fields": [], "ask": true},
+        {"name": "save", "icon": "save", "tone": "good", "section": "server", "steps": [{"run": "SaveWorld", "wait": 0}], "fields": []},
+        {"name": "stop_now", "icon": "power", "tone": "bad", "section": "server", "steps": [{"run": "SaveWorld", "wait": 0}, {"run": "DoExit", "wait": 5}], "fields": [], "ask": true}
+    ]
+}

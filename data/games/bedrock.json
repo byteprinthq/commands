@@ -1,0 +1,17 @@
+{
+    "sources": ["https://learn.microsoft.com/en-us/minecraft/creator/documents/bedrockserver/getting-started"],
+    "danger": ["allowlist remove"],
+    "commands": [
+        ["allowlist add <player>", "whitelist_add"],
+        ["allowlist reload", "whitelist_reload"],
+        ["allowlist remove <player>", "whitelist_remove"],
+        ["permission list", "permission_list"],
+        ["permission reload", "permission_reload"]
+    ],
+    "sets": [
+        {"name": "whitelist_add", "icon": "user-round-plus", "tone": "good", "section": "players", "steps": [{"run": "allowlist add \"{player}\"", "wait": 0}], "fields": [{"key": "player", "type": "player"}]},
+        {"name": "whitelist_remove", "icon": "user-round-minus", "tone": "warn", "section": "players", "steps": [{"run": "allowlist remove \"{player}\"", "wait": 0}], "fields": [{"key": "player", "type": "player"}]},
+        {"name": "whitelist_reload", "icon": "refresh-cw", "tone": "plain", "section": "server", "steps": [{"run": "allowlist reload", "wait": 0}], "fields": []},
+        {"name": "permission_list", "icon": "shield", "tone": "plain", "section": "players", "steps": [{"run": "permission list", "wait": 0}], "fields": []}
+    ]
+}

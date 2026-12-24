@@ -1,0 +1,25 @@
+{
+    "sources": ["https://docs.palworldgame.com/settings-and-operation/commands/"],
+    "danger": ["banplayer", "destroyplayerbuilding"],
+    "commands": [
+        ["BanPlayer <id>", "ban"],
+        ["Broadcast <message>", "say"],
+        ["DoExit", "stop_now"],
+        ["Info", "info"],
+        ["KickPlayer <id>", "kick"],
+        ["Save", "save"],
+        ["ShowPlayers", "list"],
+        ["Shutdown [seconds] [message]", "stop_in"],
+        ["UnBanPlayer <id>", "pardon"],
+        ["DestroyPlayerBuilding <id>", "buildings"]
+    ],
+    "sets": [
+        {"name": "list", "icon": "users-round", "tone": "plain", "section": "players", "steps": [{"run": "ShowPlayers", "wait": 0}], "fields": []},
+        {"name": "say", "icon": "megaphone", "tone": "accent", "section": "players", "steps": [{"run": "Broadcast {message}", "wait": 0}], "fields": [{"key": "message", "type": "text"}]},
+        {"name": "kick", "icon": "user-round-x", "tone": "warn", "section": "players", "steps": [{"run": "KickPlayer {id}", "wait": 0}], "fields": [{"key": "id", "type": "text"}]},
+        {"name": "ban", "icon": "gavel", "tone": "bad", "section": "players", "steps": [{"run": "BanPlayer {id}", "wait": 0}], "fields": [{"key": "id", "type": "text"}]},
+        {"name": "info", "icon": "info", "tone": "plain", "section": "server", "steps": [{"run": "Info", "wait": 0}], "fields": []},
+        {"name": "save", "icon": "save", "tone": "good", "section": "server", "steps": [{"run": "Save", "wait": 0}], "fields": []},
+        {"name": "stop_in", "icon": "timer", "tone": "bad", "section": "server", "steps": [{"run": "Save", "wait": 0}, {"run": "Shutdown {seconds} {message}", "wait": 3}], "fields": [{"key": "seconds", "type": "number", "min": 1, "max": 3600, "usual": "60"}, {"key": "message", "type": "text", "usual": "%soon%"}], "ask": true}
+    ]
+}
