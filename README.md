@@ -2,6 +2,8 @@
 
 A console that is pleasant to use: your own buttons for commands, a line that knows the game, a search, and a small console on every page of the server.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The console of a server with quick command buttons below it](art/page.webp)
 
 ## What you get
@@ -162,11 +164,14 @@ When you switched it off first, the panel does not tell it that it is being remo
 
 `npx vitest run tests` tests the output, `tests/panel.php` everything on a real panel.
 
-By Zrzur.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
