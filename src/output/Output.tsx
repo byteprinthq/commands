@@ -1,5 +1,6 @@
 import { cn } from '@pterodactyl/sdk';
 import { ArrowDownToLine } from 'lucide-react';
+import { flushSync } from 'react-dom';
 import { memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type Ref } from 'react';
 import type { Prefs } from '../prefs';
 import { plainDigits, useWords } from '../words';
@@ -135,6 +136,8 @@ export default function Output({ feed, prefs, only, find, bare, onHits, empty, h
         const element = box.current;
         if (!element) return;
         const measure = () => {
+            // The panel keeps the page of the console on every page of a server, only hidden: there is nothing to measure then.
+            if (!element.clientHeight) return setSize((now) => (now.height ? { ...now, width: 0, height: 0 } : now));
             const probe = document.createElement('span');
             probe.className = 'cmdt-probe';
             probe.textContent = 'M'.repeat(100);
@@ -144,8 +147,13 @@ export default function Output({ feed, prefs, only, find, bare, onHits, empty, h
             const next = { width: element.clientWidth, height: element.clientHeight, letter: width / 100, row: height };
             setSize((now) => (now.width === next.width && now.height === next.height && now.letter === next.letter && now.row === next.row ? now : next));
         };
-        measure();
-        const watch = new ResizeObserver(measure);
+        // The browser tells the first size too, still before it paints. Asked for here, it had to work out the whole page in between.
+        const watch = new ResizeObserver(() => {
+            const wide = element.clientWidth;
+            flushSync(measure);
+            // The first lines can bring a scrollbar, and then less fits into one.
+            if (element.clientWidth !== wide) flushSync(measure);
+        });
         watch.observe(element);
         document.fonts?.addEventListener('loadingdone', measure);
         return () => {

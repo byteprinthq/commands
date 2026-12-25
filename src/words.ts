@@ -1,56 +1,23 @@
-import { http, httpErrorToHuman, useExtensionTranslation } from '@pterodactyl/sdk';
-import { useQuery } from '@tanstack/react-query';
+import { httpErrorToHuman } from '@pterodactyl/sdk';
 import { useCallback } from 'react';
+import { useExtensionTranslation } from './spoken';
 
-type Texts = Record<string, string>;
-interface Nested {
-    [key: string]: string | Nested;
-}
-/** { ask: { send: 'Send' } } becomes { 'ask.send': 'Send' }. */
-export const flat = (texts: Nested, before = ''): Texts => Object.assign({}, ...Object.entries(texts).map(([key, text]) => (typeof text === 'string' ? { [before + key]: text } : flat(text, `${before}${key}.`))));
-const load = async (language: string, name: string): Promise<Texts> => {
-    try {
-        const { data } = await http.get<Record<string, Record<string, Nested>>>('/locales/locale.json', { params: { locale: language, namespace: name } });
-        return flat(data[language]?.[name] ?? {});
-    } catch (error) {
-        // A language this extension does not have. English is always there, so without it everything is tried again.
-        if (language !== 'en') return {};
-        throw error;
-    }
-};
-const fill = (texts: Texts | undefined, key: string, values: Record<string, string | number>, locale: string): string => {
-    if (!texts) return '';
-    const form = typeof values.count === 'number' ? `${key}_${new Intl.PluralRules(locale).select(values.count)}` : key;
-    return (texts[form in texts ? form : key] ?? '').replace(/\{\{([\w.-]+)\}\}/g, (all, name: string) => (name in values ? String(values[name]) : all));
-};
-
-/** With any language but English the panel asks for two at once, which its own route may refuse. Then they are asked for one by one. */
-function useGroup(group: string, known: string) {
-    const { t, locale, ready } = useExtensionTranslation(group);
-    const missing = t(known) === known;
-    const language = locale.toLowerCase().slice(0, 2);
-    const { data } = useQuery({
-        queryKey: ['ext', 'commands', 'words', group, language],
-        queryFn: async () => ({ ...(await load('en', `ext-commands::${group}`)), ...(language === 'en' ? {} : await load(language, `ext-commands::${group}`)) }),
-        // Not before the panel has tried. Until then nothing is said rather than the names of the texts.
-        enabled: missing && ready,
-        staleTime: Infinity,
-        gcTime: Infinity,
-    });
-    // Nothing for a moment is better than the names of the texts.
-    const own = useCallback((key: string, values: Record<string, string | number> = {}): string => {
-        if (!ready) return '';
-        if (missing) return fill(data, key, values, locale);
-        const text = t(key, values);
-        // The panel hands back the name of a text it does not have.
-        return text === key ? '' : text;
-    }, [ready, missing, data, locale, t]);
+function useGroup(group: string) {
+    const { t, locale } = useExtensionTranslation(group);
+    // Nothing is better than the name of a text.
+    const own = useCallback(
+        (key: string, values?: Record<string, string | number>): string => {
+            const text = t(key, values);
+            return text === key ? '' : text;
+        },
+        [t]
+    );
     return { t: own, locale };
 }
 
 /** The words of resources/lang/<language>/ui.php. Text for people never stands in the code. */
 export function useWords() {
-    const { t, locale } = useGroup('ui', 'title');
+    const { t, locale } = useGroup('ui');
     const problem = useCallback(
         (error: unknown): string => {
             const answer = (error as { response?: { status?: number; data?: { stop?: string; about?: Record<string, string | number> } } } | null)?.response;
@@ -63,7 +30,7 @@ export function useWords() {
 }
 
 /** What the commands of the games do: resources/lang/<language>/games.php. */
-export const useGameWords = () => useGroup('games', 'save');
+export const useGameWords = () => useGroup('games');
 
 /** A name from outside stands in a sentence without turning its direction. */
 export const apart = (name: string) => `\u2068${name}\u2069`;

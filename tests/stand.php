@@ -101,7 +101,7 @@ namespace {
     /** The same test script twice at the same moment, as `<script> one <arguments>`; what each printed last. @return list<string> */
     function twice(string $script, array $arguments): array
     {
-        $start = microtime(true) + 4;
+        $start = microtime(true) + 15; // On a busy machine PHP alone needs more than 4 seconds to start.
         $running = [];
         foreach ([1, 2] as $one) {
             $process = proc_open([PHP_BINARY, $script, 'one', (string) $start, ...array_map('strval', $arguments)], [1 => ['pipe', 'w']], $pipes);

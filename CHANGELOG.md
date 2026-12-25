@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- On a phone the box of buttons shows three whole rows where the screen is high enough, instead of cutting the third one in half
+- Every page of a server stands sooner: the console no longer measures itself while the panel keeps it hidden behind another page
+- Pages stand sooner: the words are part of the page and no longer asked for at the panel
+
 ## 1.0.1
 
 - Every page of the panel starts faster: the addresses of Console Tools are only read when somebody asks for them

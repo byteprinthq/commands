@@ -281,6 +281,10 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
     .cmdt-list-about { display: none; }
     .cmdt-hint span:last-child { flex-basis: 100%; }
 }
+/* Where the screen is high enough, three whole rows of buttons: a row that is cut in half looks broken. The rest is scrolled to. */
+@media (max-width: 767px) and (min-height: 40rem) {
+    .cmdt-quick:not(.cmdt-quick-small) { max-block-size: 9.625rem; }
+}
 @keyframes cmdt-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes cmdt-rise { from { opacity: 0; transform: translateY(32px); } }
 @keyframes cmdt-busy { from { opacity: .45; } }
