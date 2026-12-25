@@ -32,7 +32,10 @@ final class ConsoleToolsProvider extends ExtensionProvider
             Setting::make('side', 'side', true, ['boolean'])->field('toggle')->label($say('side'))->help($say('side_help'))->frontend()->frontendType('boolean'),
             Setting::make('own', 'own', true, ['boolean'])->field('toggle')->label($say('own'))->help($say('own_help')),
         ]));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['small' => (bool) Allowed::limit($server, 'small', true)]);
         $this->registerSchedule(function (Schedule $schedule): void {

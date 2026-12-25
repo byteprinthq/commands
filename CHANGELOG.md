@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Every page of the panel starts faster: the addresses of Console Tools are only read when somebody asks for them
+
 ## 1.0.0
 
 - Words written into the chat no longer count as somebody joining or leaving; tried with the lines of Paper 26.4.1.
