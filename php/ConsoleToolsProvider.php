@@ -37,16 +37,17 @@ final class ConsoleToolsProvider extends ExtensionProvider
             $this->registerApiRoutes();
         }
         // The menu of every server asks this: it goes along with the panel's own answer.
-        Along::with($this->id(), fn (User $user, Server $server): array => ['small' => (bool) Allowed::limit($server, 'small', true)]);
+        Along::with($this->id(), fn (User $user, Server $server): array => ['small' => (bool) Allowed::limit($server, 'small', true), 'links' => Allowed::open($server) ? rescue(fn (): array => Link::of($server), []) : []]);
         $this->registerSchedule(function (Schedule $schedule): void {
             $schedule->call(Run::tidy(...))->everyFiveMinutes()->name('commands:tidy')->withoutOverlapping(5);
         });
         // The panel takes settings and rights back by itself, but not tables. The files are gone by then, so nothing of them is used here.
         Event::listen(static function (ExtensionRemoved $event): void {
             if ($event->identifier === 'commands') {
+                Schema::dropIfExists('commands_links');
                 Schema::dropIfExists('commands_runs');
                 Schema::dropIfExists('commands_buttons');
-                DB::table('migrations')->where('migration', 'like', '%_create_commands_tables')->delete();
+                DB::table('migrations')->where('migration', 'like', '%_create_commands_tables')->orWhere('migration', 'like', '%_create_commands_links_table')->delete();
             }
         });
     }

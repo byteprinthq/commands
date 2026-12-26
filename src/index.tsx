@@ -1,7 +1,7 @@
 import './styles.css';
 import { definePterodactylExtension, http } from '@pterodactyl/sdk';
 import Held from './Held';
-import { limits } from './output/useFeed';
+import { limits } from './output/limits';
 import { useOpen } from './plans';
 import { forgetHistories, sideOn } from './prefs';
 import Side from './Side';
@@ -23,5 +23,6 @@ export default definePterodactylExtension({
         slots.register('server.console.before', Held);
         screens.register('main', () => import('./Page'), { visible: ({ server }) => useOpen('commands', server) });
         screens.register('egg', () => import('./EggPage'));
+        screens.register('links', () => import('./Links'));
     },
 });

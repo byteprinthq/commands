@@ -46,6 +46,7 @@
 .cmdt-console.h-full { block-size: 100%; min-block-size: 20rem; }
 .cmdt-console.max-h-none { max-block-size: none; }
 .roost-window-body .cmdt-console { block-size: 100%; min-block-size: 0; max-block-size: none; border: 0; border-radius: 0; }
+.cmdt-side .cmdt-console.cmdt-waits { align-items: center; justify-content: center; }
 .cmdt-full .cmdt-console, .cmdt-side .cmdt-console { flex: 1; block-size: auto; min-block-size: 0; max-block-size: none; border: 0; border-radius: 0; }
 .cmdt-elsewhere { display: grid; place-items: center; inline-size: 100%; min-block-size: 16rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--terminal-background); color: var(--terminal-foreground); font-size: .875rem; }
 .cmdt-full { position: fixed; z-index: 40; inset: 0; display: flex; flex-direction: column; background: var(--terminal-background); animation: cmdt-in 160ms ease-out; }
@@ -116,6 +117,13 @@
 .cmdt-quick { position: relative; display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-block-size: 11rem; overflow-y: auto; padding: .5rem 2.75rem .625rem .75rem; border-block-start: 1px solid var(--terminal-line); scrollbar-width: thin; }
 [dir='rtl'] .cmdt-quick { padding: .5rem .75rem .625rem 2.75rem; }
 .cmdt-group { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; min-inline-size: 0; }
+.cmdt-search { display: flex; flex: 1 0 100%; align-items: center; gap: .375rem; max-inline-size: 18rem; min-block-size: 2rem; color: var(--cmdt-quiet); border-block-end: 1px solid var(--terminal-line); }
+.cmdt-search svg { flex: none; inline-size: 1rem; block-size: 1rem; }
+.cmdt-search input { flex: 1; min-inline-size: 0; padding: .25rem; border: 0; outline: 0; background: transparent; box-shadow: none; font-size: .8125rem; color: var(--terminal-foreground); }
+.cmdt-search:focus-within { border-color: var(--ring); }
+.cmdt-opens { text-decoration: none; }
+.cmdt-opens svg:last-child { opacity: .6; inline-size: .8125rem; block-size: .8125rem; }
+[dir='rtl'] .cmdt-opens svg:last-child { transform: scaleX(-1); }
 .cmdt-group-name { margin-inline-end: .125rem; font-size: .75rem; color: var(--cmdt-quiet); }
 .cmdt-button { --cmdt-tone: var(--foreground); --cmdt-edge: var(--border); display: inline-flex; align-items: center; gap: .4375rem; max-inline-size: 16rem; min-block-size: 2rem; padding: .25rem .6875rem; border: 1px solid var(--cmdt-edge); border-radius: .5rem; background: var(--card); color: var(--card-foreground, var(--foreground)); font-size: .8125rem; transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out; }
 .cmdt-button bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -252,6 +260,8 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
 .cmdt-list-name { display: grid; justify-items: start; flex: 1; min-inline-size: 0; font-size: .875rem; text-align: start; }
 .cmdt-list-name > * { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmdt-list-name code { font-family: var(--font-mono, monospace); font-size: .75rem; color: var(--cmdt-quiet); }
+/* A long address is cut at its end, in Arabic too. */
+.cmdt-list-name code > bdi { display: inline-block; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 .cmdt-list-about { display: flex; flex: none; gap: 1rem; font-size: .8125rem; color: var(--cmdt-quiet); }
 .cmdt-none { padding: 2.5rem 1.5rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); text-align: center; }
 .cmdt-none p { max-inline-size: 46ch; margin: .5rem auto 0; font-size: .875rem; color: var(--cmdt-quiet); }
@@ -277,6 +287,8 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
     /* The line of the News extension keeps its place. */
     body:has(.newsx-edge) .cmdt-launch { inset-block-end: 4.5rem; }
     .cmdt-quick:not(.cmdt-quick-small) { max-block-size: 7rem; }
+    /* With the line to search the box is that much higher, so the same rows stay whole. */
+    .cmdt-quick:not(.cmdt-quick-small):has(.cmdt-search) { max-block-size: 9.5rem; }
     .cmdt-list li { flex-wrap: nowrap; gap: .25rem; }
     .cmdt-list-about { display: none; }
     .cmdt-hint span:last-child { flex-basis: 100%; }
@@ -284,6 +296,7 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
 /* Where the screen is high enough, three whole rows of buttons: a row that is cut in half looks broken. The rest is scrolled to. */
 @media (max-width: 767px) and (min-height: 40rem) {
     .cmdt-quick:not(.cmdt-quick-small) { max-block-size: 9.625rem; }
+    .cmdt-quick:not(.cmdt-quick-small):has(.cmdt-search) { max-block-size: 11.75rem; }
 }
 @keyframes cmdt-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes cmdt-rise { from { opacity: 0; transform: translateY(32px); } }
@@ -291,3 +304,21 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
 @media (prefers-reduced-motion: reduce) {
     :is(.cmdt-console, .cmdt-page, .cmdt-form, .cmdt-side, .cmdt-full), :is(.cmdt-console, .cmdt-page, .cmdt-form, .cmdt-side, .cmdt-full) *, .cmdt-launch { animation: none !important; transition: none !important; }
 }
+
+/* The owner's link buttons, in the admin area. */
+.cmdt-links li { flex-wrap: wrap; padding-block: .375rem; }
+.cmdt-links .cmdt-list-name { display: flex; flex: 1 1 14rem; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; min-inline-size: 0; }
+.cmdt-links .cmdt-list-name svg { flex: none; inline-size: 1rem; block-size: 1rem; }
+.cmdt-links code { flex-basis: 100%; min-inline-size: 0; overflow-wrap: anywhere; font-size: .8125rem; text-align: start; }
+.cmdt-links-acts { display: inline-flex; flex: none; }
+.cmdt-people code { margin-inline-start: .25rem; font-size: .75rem; color: var(--cmdt-quiet); }
+/* The five values of a server are all seen at once, also where they need a third row. */
+.cmdt-values { max-block-size: none; }
+/* An address reads from left to right and starts on the side where everything else starts. */
+[dir='rtl'] .cmdt-links code { text-align: right; }
+
+/* The panel lays its dialogs out from left to right. Around Arabic words they run the other way. */
+[data-ui='dialog']:has(.cmdt-form[dir='rtl']) { direction: rtl; text-align: right; }
+[data-ui='dialog']:has(.cmdt-form[dir='rtl']) :is([data-part='content'], [data-part='heading'], [data-part='title'], .cmdt-form) { text-align: right; }
+[data-ui='dialog']:has(.cmdt-form[dir='rtl']) [data-part='title'] { padding-inline: 0 2.75rem; }
+[data-ui='dialog']:has(.cmdt-form[dir='rtl']) [data-part='close'] { right: auto; left: 0; }

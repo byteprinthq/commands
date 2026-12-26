@@ -2,6 +2,7 @@ import { http, useServerWebsocketEvent } from '@pterodactyl/sdk';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { useWords } from '../words';
 import { Feed, type Level } from './feed';
+import { limits } from './limits';
 
 /** The answers this browser asked for itself, in any tab. */
 function quiet(uuid: string): Feed['ours'] {
@@ -26,8 +27,6 @@ function quiet(uuid: string): Feed['ours'] {
 }
 
 const feeds = new Map<string, Feed>();
-/** How many lines are kept; the owner's setting. */
-export const limits = { lines: 5000 };
 
 export function feedOf(uuid: string): Feed {
     let feed = feeds.get(uuid);

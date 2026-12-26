@@ -1,12 +1,15 @@
-import { Button, cn, Dialog, http, Portal, useCurrentServer, usePanelLocation, useSendServerPower, useServerPermission, type SdkServer } from '@pterodactyl/sdk';
+import { Button, cn, Dialog, http, Portal, Spinner, useCurrentServer, usePanelLocation, useSendServerPower, useServerPermission, type SdkServer } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
 import { Minus, Octagon, PanelBottom, PanelRight, PictureInPicture2, Play, RotateCw, Square } from 'lucide-react';
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 import { serverPath, useCommands, usePowerState, type State } from './api';
-import Console, { Plain } from './output/Console';
+import Plain from './output/Plain';
 import { useOpen, useSaid } from './plans';
 import { sideOn, usePrefs, useSidePlace, type SidePlace } from './prefs';
 import { useWords } from './words';
+
+// The console travels only when somebody opens the small one: this file is part of every page of the panel.
+const Console = lazy(() => import('./output/Console'));
 
 const phone = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null;
 const usePhone = () =>
@@ -238,7 +241,15 @@ function Window({ uuid, name, place, change }: WindowProps) {
                     <Minus aria-hidden />
                 </Plain>
             </header>
-            <Console uuid={uuid} path={path} all={data} state={state} allowed={allowed} small />
+            <Suspense
+                fallback={
+                    <div className='cmdt-console cmdt-waits'>
+                        <Spinner />
+                    </div>
+                }
+            >
+                <Console uuid={uuid} path={path} all={data} state={state} allowed={allowed} small />
+            </Suspense>
         </aside>
     );
 }

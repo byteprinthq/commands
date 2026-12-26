@@ -109,7 +109,7 @@ interface OutputProps {
  * It follows the newest line until somebody scrolls up or marks something.
  */
 export default function Output({ feed, prefs, only, find, bare, onHits, empty, handle }: OutputProps) {
-    const { t, locale } = useWords();
+    const { t, locale, dir } = useWords();
     const version = useVersion(feed);
     const box = useRef<HTMLDivElement>(null);
     const [rows] = useState(() => new Rows());
@@ -269,7 +269,7 @@ export default function Output({ feed, prefs, only, find, bare, onHits, empty, h
                     ))}
                 </div>
             </div>
-            {seen && !count && <p className='cmdt-nothing'>{feed.lines.length ? t('output.filtered') : empty}</p>}
+            {seen && !count && <p dir={dir} className='cmdt-nothing'>{feed.lines.length ? t('output.filtered') : empty}</p>}
             <button type='button' className={cn('cmdt-end', !follow && count * size.row > size.height && 'cmdt-end-on')} tabIndex={follow ? -1 : 0} aria-hidden={follow} onClick={() => (getSelection()?.removeAllRanges(), setPinned([]), setFollow(true))}>
                 <ArrowDownToLine aria-hidden />
                 {t('output.end')}

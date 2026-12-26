@@ -1,7 +1,7 @@
 {
   "id": "commands",
   "name": "Console Tools",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": "Zrzur",
   "license": "PolyForm-Perimeter-1.0.0",
   "icon": "art/icon.png",
@@ -16,6 +16,7 @@
     "views": ["server.terminal"],
     "screens": [
       { "id": "main", "area": "server", "path": "commands", "when": { "runtime": true }, "permission": ["control.console"], "nav": { "label": "Quick commands", "icon": "zap", "order": 41 } },
+      { "id": "links", "area": "admin", "path": "commands", "nav": { "label": "Link buttons", "icon": "external-link", "order": 63 } },
       { "id": "egg", "area": "admin", "parent": "admin.egg", "path": "commands", "nav": { "label": "Quick commands", "icon": "zap", "order": 60 } }
     ]
   }

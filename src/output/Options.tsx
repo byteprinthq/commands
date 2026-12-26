@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { GAMES } from '../api';
 import { sideOn, type Prefs } from '../prefs';
 import { useWords } from '../words';
-import { Plain } from './Console';
+import Plain from './Plain';
 import type { Feed } from './feed';
 import { TONES, type Tone } from './marks';
 

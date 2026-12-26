@@ -60,6 +60,13 @@ export interface All {
     most?: number;
     used?: number;
 }
+/** A button of the panel's owner, with this server's values already in its address. */
+export interface LinkButton {
+    id: number;
+    name: string;
+    icon: string | null;
+    url: string;
+}
 export type Answer = { sent: number; run?: Run } | { ask: Step[]; danger: boolean };
 
 export const serverPath = (uuid: string) => `/api/client/servers/${uuid}/extensions/commands`;

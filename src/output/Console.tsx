@@ -1,20 +1,16 @@
 import { cn, toast } from '@pterodactyl/sdk';
 import { ArrowDown, ArrowUp, Copy, Maximize2, Minimize2, Search, SlidersHorizontal, TriangleAlert, X } from 'lucide-react';
-import { useCallback, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Quick, Waiting } from '../Quick';
 import TypeLine from '../TypeLine';
-import { type All, type State } from '../api';
+import { type All, type LinkButton, type State } from '../api';
+import { useSaid } from '../plans';
 import { usePrefs } from '../prefs';
 import { useWords } from '../words';
 import Options from './Options';
+import Plain from './Plain';
 import Output, { type Hits, type OutputHandle } from './Output';
 import { useFeed } from './useFeed';
-
-export const Plain = ({ label, className, children, ...rest }: { label: string; children: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>) => (
-    <button type='button' aria-label={label} title={label} className={cn('cmdt-plain', className)} {...rest}>
-        {children}
-    </button>
-);
 
 export interface ConsoleProps {
     uuid: string;
@@ -36,6 +32,8 @@ export interface ConsoleProps {
 export default function Console({ uuid, path, all, state, away = false, allowed, small = false, full = false, onFull, seed, className }: ConsoleProps) {
     const { t } = useWords();
     const feed = useFeed(uuid);
+    // Said by the panel along with the server, so it costs no request.
+    const links = useSaid<{ links?: LinkButton[] }>('commands', uuid)?.links ?? [];
     const [prefs, setPrefs] = usePrefs();
     const [only, setOnly] = useState(false);
     const [searching, setSearching] = useState(false);
@@ -151,9 +149,10 @@ export default function Console({ uuid, path, all, state, away = false, allowed,
                 <>
                     <Waiting path={path} started={all?.runs} />
                     <TypeLine uuid={uuid} feed={feed} game={all?.game ?? null} state={state} away={away} seed={seed} onSent={() => output.current?.end()} />
-                    {all && <Quick uuid={uuid} path={path} all={all} feed={feed} small={small} off={state === 'offline'} />}
+                    {all && <Quick uuid={uuid} path={path} all={all} links={links} feed={feed} small={small} off={state === 'offline'} />}
                 </>
             )}
+            {!allowed && links.length > 0 && <Quick uuid={uuid} path={path} all={undefined} links={links} feed={feed} small={small} off />}
             {options && <Options prefs={prefs} change={setPrefs} guessed={all?.game ?? null} allowed={allowed} feed={feed} onClose={() => setOptions(false)} />}
         </section>
     );

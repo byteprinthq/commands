@@ -26,8 +26,11 @@ export function useWords() {
         },
         [t]
     );
-    return { t, locale, problem };
+    return { t, locale, problem, dir: directionOf(locale) };
 }
+
+/** Arabic is read from the right, also where the panel itself keeps to the left. */
+const directionOf = (locale: string) => (/^(ar|fa|he|ur)/.test(locale) ? 'rtl' : 'ltr');
 
 /** What the commands of the games do: resources/lang/<language>/games.php. */
 export const useGameWords = () => useGroup('games');

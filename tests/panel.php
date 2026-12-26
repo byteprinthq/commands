@@ -393,6 +393,45 @@ try {
         $is("log speaks $language", false, str_starts_with(trans('activity.server.commands.add', ['name' => 'x'], $language), 'activity.'));
     }
 
+    // The owner's link buttons.
+    $links = fn (?User $user, string $method, string $path = '', array $data = []): int => $call($user, $method, "/api/admin/extensions/commands/links$path", $data);
+    $is('links: not for others', [401, 403], [$links(null, 'GET'), $links($full, 'GET')]);
+    $is('links: others cannot add', 403, $links($full, 'POST', '', ['name' => 'No', 'url' => 'https://example.test']));
+    foreach (['http://example.test', 'javascript:alert(1)', 'https://', 'https://example.test/a b', 'https://{name}.example.test', 'https://example.test@{address}', 'https://{node}/', 'https://example.test/{password}', 'https://example.test/{', 'https://exa\\mple.test', 'https://%41.test', 'HTTPS://example.test'] as $bad) {
+        $is("links: refused $bad", [422, 'link_address'], [$links($admin, 'POST', '', ['name' => 'No', 'url' => $bad]), $json('stop')]);
+    }
+    $is('links: add', 201, $links($admin, 'POST', '', ['name' => 'Map', 'url' => 'https://map.example.test:{port}/{id}?n={name}&a={address}&on={node}#{name}']));
+    $map = $json('id');
+    $is('links: only one egg', 201, $links($admin, 'POST', '', ['name' => 'Rust only', 'url' => 'https://rust.example.test/', 'eggs' => [$rust->id]]));
+    $only = $json('id');
+    $is('links: no egg chosen', 422, $links($admin, 'POST', '', ['name' => 'No', 'url' => 'https://example.test', 'eggs' => []]));
+    $is('links: an egg that is not there', 422, $links($admin, 'POST', '', ['name' => 'No', 'url' => 'https://example.test', 'eggs' => [999999]]));
+    $is('links: at the host', 201, $links($admin, 'POST', '', ['name' => 'Own', 'url' => 'https://{address}:{port}/x']));
+    $server = $server->fresh();
+    $was = $server->name;
+    $server->update(['name' => 'Console test "A&B/?#" ü']);
+    $server = $server->fresh();
+    $got = array_column(\ConsoleTools\Link::of($server), 'url', 'name');
+    $port = $server->allocation->port;
+    $at = $server->allocation->ip_alias ?: $server->allocation->ip;
+    $name = 'Console%20test%20%22A%26B%2F%3F%23%22%20%C3%BC';
+    $is('links: values are encoded', "https://map.example.test:$port/$server->uuidShort?n=$name&a=".rawurlencode($at).'&on='.rawurlencode($server->node->name)."#$name", $got['Map'] ?? null);
+    $is('links: the address at the host', "https://$at:$port/x", $got['Own'] ?? null);
+    $is('links: only for its game', false, isset($got['Rust only']));
+    $server->allocation->update(['ip_alias' => 'evil.test/@']);
+    $is('links: a strange alias gives no button at the host', false, in_array('Own', array_column(\ConsoleTools\Link::of($server->fresh()), 'name'), true));
+    $server->allocation->update(['ip_alias' => 'cmdt-test']);
+    $server->update(['name' => $was, 'egg_id' => $rust->id]);
+    $is('links: seen on its game', true, in_array('Rust only', array_column(\ConsoleTools\Link::of($server->fresh()), 'name'), true));
+    $server->update(['egg_id' => $paper->id]);
+    $server = $server->fresh();
+    $is('links: order', 200, $links($admin, 'PUT', '/order', ['ids' => [$only, $map]]));
+    $is('links: change', 200, $links($admin, 'PUT', "/$only", ['name' => 'Everywhere', 'url' => 'https://all.example.test']));
+    foreach (array_column((array) (($links($admin, 'GET') === 200) ? $json('links') : []), 'id') as $id) {
+        $links($admin, 'DELETE', "/$id");
+    }
+    $is('links: all gone', [], \ConsoleTools\Link::of($server));
+
     // With the server go its commands.
     if (($argv[1] ?? '') !== 'keep') {
         $gone = $server->id;

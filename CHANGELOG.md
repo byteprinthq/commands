@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Link buttons: the owner of the panel puts buttons under the console that open an https address in a new tab, with the name, short ID, address, port or node of that server filled in. For every game or only chosen ones
+- A line to search among the buttons when there are many
+- The list of commands sent before says when each was sent
+- Pages of the panel are lighter: the small console is fetched when somebody first opens it, not with every page
+
 ## 1.0.2
 
 - On a phone the box of buttons shows three whole rows where the screen is high enough, instead of cutting the third one in half

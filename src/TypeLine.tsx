@@ -2,11 +2,11 @@ import { Button, cn, Dialog, http, Input, Switch } from '@pterodactyl/sdk';
 import { ChevronRight, CornerDownLeft, History, Trash2 } from 'lucide-react';
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useGame, usePeople, type State } from './api';
-import { Plain } from './output/Console';
+import Plain from './output/Plain';
 import type { Feed } from './output/feed';
 import { useHistory, usePrefs } from './prefs';
 import { suggest, type Entry } from './suggest';
-import { useGameWords, useWords } from './words';
+import { plainDigits, useGameWords, useWords } from './words';
 
 const none: Entry[] = [];
 /** Lines that can be sent at once. */
@@ -46,9 +46,9 @@ export default function TypeLine({ uuid, feed, game, state, away, seed, onSent }
     const off = away || state === 'offline';
 
     // What the panel's own console remembers is taken over once.
-    const { add } = past;
+    const { add, takeOver } = past;
     useEffect(() => {
-        if (seed?.length && !past.list.length) add([...seed].reverse());
+        if (seed?.length && !past.list.length) takeOver([...seed].reverse());
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     useLayoutEffect(() => {
@@ -200,6 +200,7 @@ export default function TypeLine({ uuid, feed, game, state, away, seed, onSent }
             {list && (
                 <Past
                     list={past.list}
+                    times={past.times}
                     forget={past.forget}
                     remember={prefs.remember}
                     onRemember={(remember) => change((now) => ({ ...now, remember }))}
@@ -216,9 +217,14 @@ export default function TypeLine({ uuid, feed, game, state, away, seed, onSent }
 }
 
 /** Everything that was sent from this browser, to search in. */
-function Past({ list, forget, remember, onRemember, onPick, onClose }: { list: readonly string[]; remember: boolean; onRemember: (on: boolean) => void; forget: (line: string | null) => void; onPick: (line: string) => void; onClose: () => void }) {
-    const { t } = useWords();
+function Past({ list, times, forget, remember, onRemember, onPick, onClose }: { list: readonly string[]; times: Record<string, number>; remember: boolean; onRemember: (on: boolean) => void; forget: (line: string | null) => void; onPick: (line: string) => void; onClose: () => void }) {
+    const { t, locale } = useWords();
     const [word, setWord] = useState('');
+    // Of today the time is enough.
+    const when = (at: number) => {
+        const day = new Date(at).toDateString() === new Date().toDateString();
+        return new Intl.DateTimeFormat(plainDigits(locale), day ? { timeStyle: 'short' } : { dateStyle: 'medium', timeStyle: 'short' }).format(at);
+    };
     const found = list.filter((line) => line.toLowerCase().includes(word.trim().toLowerCase()));
     return (
         <Dialog open onClose={onClose} title={t('past.title')} description={t('past.about')}>
@@ -231,6 +237,11 @@ function Past({ list, forget, remember, onRemember, onPick, onClose }: { list: r
                                 <button type='button' dir='ltr' onClick={() => onPick(line)}>
                                     {line}
                                 </button>
+                                {times[line] !== undefined && (
+                                    <time className='cmdt-help' dateTime={new Date(times[line]).toISOString()}>
+                                        {when(times[line])}
+                                    </time>
+                                )}
                                 <Plain label={t('past.forget', { name: line })} onClick={() => forget(line)}>
                                     <Trash2 aria-hidden />
                                 </Plain>

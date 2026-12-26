@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
 import { FIELD_TYPES, TONES, type Definition, type Field, type FieldType, type Scope, type Step } from './api';
 import IconPicker from './IconPicker';
-import { Plain } from './output/Console';
+import Plain from './output/Plain';
 import { asQuestion, useGameWords, useWords } from './words';
 
 export const EMPTY: Definition = { name: '', icon: null, tone: 'plain', section: null, ask: false, steps: [{ run: '', wait: 0 }], fields: [] };

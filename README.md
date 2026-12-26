@@ -16,7 +16,9 @@ Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/bytep
 - Ready commands for Minecraft Java (and the allow list and permissions of Bedrock), Rust, Counter-Strike 2, other Source games (also with SourceMod), Palworld, ARK, Terraria with TShock, and FiveM or RedM.
 - Order them by pulling, or with the arrow keys on the handle. Export and import as a file.
 
-**The line.** Suggestions for the commands of the game with a short explanation and the values they take (Tab takes one over). Shift and Enter begins another line; all lines are sent one after the other. Arrow up brings back what you sent before, and the clock opens the whole list with a search, a switch to remember nothing, and "Clear history".
+**Link buttons.** The owner of the panel adds buttons that open a web page in a new tab, such as a live map, a shop or a status page (Admin, Link buttons). An address may hold `{name}`, `{id}`, `{address}`, `{port}` and `{node}` of the server it is opened from; the values are encoded. Only `https`, only these five words, and nothing secret can be named. The name of the server or of the node cannot stand in the host part, so renaming a server never changes where a button leads. A button is for every game or only for chosen eggs. From thirteen buttons on, a line above them searches.
+
+**The line.** Suggestions for the commands of the game with a short explanation and the values they take (Tab takes one over). Shift and Enter begins another line; all lines are sent one after the other. Arrow up brings back what you sent before, and the clock opens the whole list with the time of each, a search, a switch to remember nothing, and "Clear history".
 
 **The output.** Search with next and previous, only warnings and errors, your own words in colour, lines hidden by a pattern (it says how many, and whether the search found something in them), times, size of the letters, copying without colour codes, full screen. It stops following when you scroll up, and "Jump to the end" brings you back.
 
@@ -51,6 +53,15 @@ A word in braces becomes a question. You pick its kind, the name of the button, 
 Or take ready commands for your game.
 
 ![The list of ready commands for Minecraft](art/sets.webp)
+
+### Link buttons
+
+Buttons that open an https address in a new tab, with the name, id, address, port or node of the server filled in. The owner of the panel makes them
+under Admin, Link buttons, for every game or for some.
+
+![The console of a server with search and link buttons under it](art/server-links.webp)
+
+![The page Link buttons with six buttons](art/links.webp)
 
 ### Type with help
 

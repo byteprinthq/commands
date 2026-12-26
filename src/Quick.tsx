@@ -1,8 +1,8 @@
 import { cn, http, NamedIcon, PanelLink, toast, useCurrentServerRequired } from '@pterodactyl/sdk';
 import { useMutation } from '@tanstack/react-query';
-import { Pencil, SquareTerminal } from 'lucide-react';
+import { ExternalLink, Pencil, Search, SquareTerminal } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { useRuns, useSecond, type All, type Answer, type Command, type Run, type Step } from './api';
+import { useRuns, useSecond, type All, type Answer, type Command, type LinkButton, type Run, type Step } from './api';
 import Ask from './Ask';
 import type { Feed } from './output/feed';
 import { apart, useWords } from './words';
@@ -63,35 +63,53 @@ export function usePress(path: string) {
 interface QuickProps {
     uuid: string;
     path: string;
-    all: All;
+    /** Missing for people who may not send commands: they only see the links. */
+    all: All | undefined;
+    links: readonly LinkButton[];
     feed: Feed;
     small: boolean;
     off: boolean;
 }
 
-/** The own buttons, by group. */
-export function Quick({ uuid, path, all, feed, small, off }: QuickProps) {
+/** From this many buttons on there is a line to search among them. */
+const MANY = 12;
+
+/** The own buttons, by group, and the owner's links. */
+export function Quick({ uuid, path, all, links, feed, small, off }: QuickProps) {
     const { t } = useWords();
     const editor = { extension: 'commands', screen: 'main', params: { id: useCurrentServerRequired().attributes.identifier } };
     const run = usePress(path);
+    const [word, setWord] = useState('');
+    const many = !small && (all?.commands.length ?? 0) + links.length > MANY;
+    const wanted = many ? word.trim().toLocaleLowerCase() : '';
+    const has = (...texts: (string | null)[]) => !wanted || texts.some((text) => text?.toLocaleLowerCase().includes(wanted));
     const groups = useMemo(() => {
         const found = new Map<string, Command[]>();
+        if (!all) return [];
         // What the owner gives comes first, then what the team shares, then the person's own.
         for (const scope of ['egg', 'server', 'mine']) for (const one of all.commands) if (one.scope === scope && (scope !== 'mine' || all.can.mine)) found.set(one.section ?? '', [...(found.get(one.section ?? '') ?? []), one]);
         return [...found];
-    }, [all.commands, all.can.mine]);
-    const mayAdd = all.can.mine || all.can.server;
-    if (!groups.length && (!mayAdd || small)) return null;
+    }, [all]);
+    const shown = groups.map(([name, commands]) => [name, commands.filter((one) => has(one.name, one.section, ...one.steps.map((step) => step.run)))] as const).filter(([, commands]) => commands.length);
+    const opens = links.filter((one) => has(one.name));
+    const mayAdd = !!all && (all.can.mine || all.can.server);
+    if (!groups.length && !links.length && (!mayAdd || small)) return null;
 
     return (
         <div className={cn('cmdt-quick', small && 'cmdt-quick-small')} role='group' aria-label={t('title')}>
-            {groups.length === 0 && (
+            {many && (
+                <label className='cmdt-search'>
+                    <Search aria-hidden />
+                    <input type='search' value={word} aria-label={t('quick.search')} placeholder={t('quick.search')} spellCheck={false} onChange={(event) => setWord(event.target.value)} />
+                </label>
+            )}
+            {groups.length === 0 && mayAdd && !small && (
                 <PanelLink destination={editor} className='cmdt-first'>
                     <SquareTerminal aria-hidden />
                     {t('quick.first')}
                 </PanelLink>
             )}
-            {groups.map(([name, commands]) => (
+            {shown.map(([name, commands]) => (
                 <div key={name} className='cmdt-group' role='group' aria-label={name || undefined}>
                     {name && <span translate='no' className='cmdt-group-name'>{name}</span>}
                     {commands.map((command) => (
@@ -102,12 +120,24 @@ export function Quick({ uuid, path, all, feed, small, off }: QuickProps) {
                     ))}
                 </div>
             ))}
+            {opens.length > 0 && (
+                <div className='cmdt-group' role='group' aria-label={t('quick.links')}>
+                    {opens.map((one) => (
+                        <a key={one.id} translate='no' className='cmdt-button cmdt-opens' href={one.url} target='_blank' rel='noopener noreferrer' title={one.url}>
+                            {one.icon && <NamedIcon name={one.icon} aria-hidden />}
+                            <bdi translate='no'>{one.name}</bdi>
+                            <ExternalLink aria-hidden />
+                        </a>
+                    ))}
+                </div>
+            )}
+            {!!wanted && !shown.length && !opens.length && <p className='cmdt-help' role='status'>{t('quick.none')}</p>}
             {groups.length > 0 && mayAdd && !small && (
                 <PanelLink destination={editor} className='cmdt-plain cmdt-edit' aria-label={t('quick.edit')} title={t('quick.edit')}>
                     <Pencil aria-hidden />
                 </PanelLink>
             )}
-            {run.asking && <Ask key={run.asking.id} uuid={uuid} command={run.asking} feed={feed} sure={run.sure} wrong={run.wrong} busy={run.busy !== null} onSend={run.send} onClose={run.close} />}
+            {run.asking && all && <Ask key={run.asking.id} uuid={uuid} command={run.asking} feed={feed} sure={run.sure} wrong={run.wrong} busy={run.busy !== null} onSend={run.send} onClose={run.close} />}
         </div>
     );
 }

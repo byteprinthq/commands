@@ -89,6 +89,7 @@ const place: SidePlace = { open: false, dock: 'float', x: 16, y: 16, width: 520,
 export const useSidePlace = () => useKept<SidePlace>('side', place);
 
 const none: string[] = [];
+const never: Record<string, number> = {};
 export const KEEP = 200;
 const HISTORY = /^cmdt:([^:]+):history:/;
 /** Forgets what people typed on this computer: everybody's at sign-out, or that of all the others. */
@@ -107,14 +108,29 @@ export function useHistory(server: string) {
     const [prefs] = usePrefs();
     const { uuid } = useCurrentUser();
     const [list, change] = useKept<string[]>(`history:${server}`, none);
+    // When each line was sent, beside the list so that what was kept before stays as it is. The name begins the same way: signing out removes both.
+    const [times, stamp] = useKept<Record<string, number>>(`history:at:${server}`, never);
     // Somebody whose session simply ran out left theirs behind.
     useEffect(() => forgetHistories(uuid.slice(0, 8)), [uuid]);
     return {
         list,
+        times,
         add: (lines: readonly string[]) => {
+            const kept = prefs.remember ? lines.filter((line) => !holdsSecret(line)) : [];
+            if (!kept.length) return;
+            change((now) => [...new Set([...kept.toReversed(), ...now])].slice(0, KEEP));
+            // Only lines of the list, so it never grows past it.
+            const at = Date.now();
+            stamp((now) => Object.fromEntries([...new Set([...kept, ...list])].slice(0, KEEP).map((one) => [one, kept.includes(one) ? at : now[one]]).filter(([, when]) => when !== undefined)));
+        },
+        /** For what was taken over from the panel's own console nothing says when it was sent. */
+        takeOver: (lines: readonly string[]) => {
             const kept = prefs.remember ? lines.filter((line) => !holdsSecret(line)) : [];
             if (kept.length) change((now) => [...new Set([...kept.toReversed(), ...now])].slice(0, KEEP));
         },
-        forget: (line: string | null) => change((now) => (line === null ? [] : now.filter((one) => one !== line))),
+        forget: (line: string | null) => {
+            change((now) => (line === null ? [] : now.filter((one) => one !== line)));
+            stamp((now) => (line === null ? {} : Object.fromEntries(Object.entries(now).filter(([one]) => one !== line))));
+        },
     };
 }
