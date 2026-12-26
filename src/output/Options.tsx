@@ -7,6 +7,7 @@ import { useWords } from '../words';
 import Plain from './Plain';
 import type { Feed } from './feed';
 import { TONES, type Tone } from './marks';
+import { mark } from '../mark';
 
 interface OptionsProps {
     prefs: Prefs;
@@ -28,7 +29,7 @@ export default function Options({ prefs, change, guessed, allowed, feed, onClose
 
     return (
         <Dialog open onClose={onClose} title={t('options.title')}>
-            <div className='cmdt-form'>
+            <div ref={mark} className='cmdt-form'>
                 <div className='cmdt-line'>
                     <span id={`${id}-size`}>{t('options.size')}</span>
                     <div role='group' aria-labelledby={`${id}-size`} className='cmdt-stepper'>

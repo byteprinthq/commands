@@ -5,6 +5,7 @@ import { FIELD_TYPES, TONES, type Definition, type Field, type FieldType, type S
 import IconPicker from './IconPicker';
 import Plain from './output/Plain';
 import { asQuestion, useGameWords, useWords } from './words';
+import { mark } from './mark';
 
 export const EMPTY: Definition = { name: '', icon: null, tone: 'plain', section: null, ask: false, steps: [{ run: '', wait: 0 }], fields: [] };
 const STEPS = 20;
@@ -57,6 +58,7 @@ export default function Editor({ start, scope: first, scopes, fresh, sections, b
         <Dialog open preventExternalClose onClose={onClose} title={t(fresh ? 'edit.new' : 'edit.title')}>
             <form
                 id={`${id}-edit`}
+                ref={mark}
                 className='cmdt-form'
                 onSubmit={(event) => {
                     event.preventDefault();

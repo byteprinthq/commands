@@ -4,6 +4,7 @@ import type { Command, Definition, GameFile, Scope } from './api';
 import { dangerous } from './danger';
 import { For } from './Manage';
 import { asQuestion, useGameWords, useWords } from './words';
+import { mark } from './mark';
 
 interface SetsProps {
     game: GameFile;
@@ -43,7 +44,7 @@ export default function Sets({ game, scopes, there, busy, wrong, onAdd, onClose 
         });
     return (
         <Dialog open onClose={onClose} title={t('sets.title')} description={t('sets.about')}>
-            <div className='cmdt-form'>
+            <div ref={mark} className='cmdt-form'>
                 {fresh.length > 0 && (
                     <button type='button' className='cmdt-link' onClick={() => setPicked(new Set(picked.size === fresh.length ? [] : fresh))}>
                         {picked.size === fresh.length ? t('sets.nothing') : t('sets.all', { count: fresh.length })}

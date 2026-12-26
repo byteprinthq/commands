@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { usePeople, type Command, type Field, type Step } from './api';
 import type { Feed } from './output/feed';
 import { apart, useWords } from './words';
+import { mark } from './mark';
 
 const usualOf = (field: Field) => field.usual ?? (field.type === 'choice' ? (field.choices[0] ?? '') : '');
 
@@ -40,6 +41,7 @@ export default function Ask({ uuid, command, feed, sure, wrong, busy, onSend, on
         <Dialog open onClose={onClose} title={<bdi translate='no'>{command.name}</bdi>}>
             <form
                 id={`${id}-ask`}
+                ref={mark}
                 className='cmdt-form'
                 onSubmit={(event) => {
                     event.preventDefault();

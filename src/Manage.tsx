@@ -7,6 +7,7 @@ import Editor, { EMPTY } from './Editor';
 import Sets from './Sets';
 import { useSort } from './sort';
 import { apart, useWords } from './words';
+import { mark } from './mark';
 
 const definition = ({ name, icon, tone, section, ask, steps, fields }: Command): Definition => ({ name, icon, tone, section, ask, steps, fields });
 const FORMAT = 'console-tools';
@@ -239,7 +240,7 @@ function Bring({ commands, scopes, busy, wrong, onAdd, onClose }: { commands: re
     const names = commands.map((one) => (typeof one === 'object' && one && 'name' in one ? String(one.name).slice(0, 60) : '?'));
     return (
         <Dialog open onClose={onClose} title={t('manage.import_title', { count: commands.length })}>
-            <div className='cmdt-form'>
+            <div ref={mark} className='cmdt-form'>
                 <ul className='cmdt-names'>
                     {names.slice(0, 100).map((name, n) => (
                         <li key={n}>

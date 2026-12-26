@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Pages of the panel answer sooner on slower computers: the look of our dialogs no longer makes the browser work out the whole page again after every small change, also while no dialog is open
+
 ## 1.1.0
 
 - Link buttons: the owner of the panel puts buttons under the console that open an https address in a new tab, with the name, short ID, address, port or node of that server filled in. For every game or only chosen ones

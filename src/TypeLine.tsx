@@ -7,6 +7,7 @@ import type { Feed } from './output/feed';
 import { useHistory, usePrefs } from './prefs';
 import { suggest, type Entry } from './suggest';
 import { plainDigits, useGameWords, useWords } from './words';
+import { mark } from './mark';
 
 const none: Entry[] = [];
 /** Lines that can be sent at once. */
@@ -228,7 +229,7 @@ function Past({ list, times, forget, remember, onRemember, onPick, onClose }: { 
     const found = list.filter((line) => line.toLowerCase().includes(word.trim().toLowerCase()));
     return (
         <Dialog open onClose={onClose} title={t('past.title')} description={t('past.about')}>
-            <div className='cmdt-form'>
+            <div ref={mark} className='cmdt-form'>
                 <Input autoFocus aria-label={t('past.search')} placeholder={t('past.search')} value={word} onChange={(event) => setWord(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && found[0] && onPick(found[0])} />
                 {found.length ? (
                     <ul className='cmdt-kept cmdt-past'>

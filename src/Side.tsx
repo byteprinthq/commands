@@ -7,6 +7,7 @@ import Plain from './output/Plain';
 import { useOpen, useSaid } from './plans';
 import { sideOn, usePrefs, useSidePlace, type SidePlace } from './prefs';
 import { useWords } from './words';
+import { below, launched, mark } from './mark';
 
 // The console travels only when somebody opens the small one: this file is part of every page of the panel.
 const Console = lazy(() => import('./output/Console'));
@@ -109,7 +110,7 @@ function Launch({ uuid, onOpen }: { uuid: string; onOpen: () => void }) {
         return () => removeEventListener('scroll', scrolled, { capture: true });
     }, []);
     return (
-        <button type='button' className='cmdt-launch' data-away={away || undefined} title={t('side.open_keys')} onClick={onOpen}>
+        <button ref={launched} type='button' className='cmdt-launch' data-away={away || undefined} title={t('side.open_keys')} onClick={onOpen}>
             <Dot uuid={uuid} />
             {t('side.title')}
         </button>
@@ -192,7 +193,7 @@ function Window({ uuid, name, place, change }: WindowProps) {
     }[dock];
 
     return (
-        <aside aria-label={t('side.title')} className={cn('cmdt-side', `cmdt-side-${dock}`)} style={style} data-pulled={pulled !== null || undefined}>
+        <aside ref={dock === 'bottom' ? below : undefined} aria-label={t('side.title')} className={cn('cmdt-side', `cmdt-side-${dock}`)} style={style} data-pulled={pulled !== null || undefined}>
             {(dock === 'side' || dock === 'bottom') && <style>{`body { --cmdt-room: ${dock === 'side' ? side : low}px }`}</style>}
             {dock === 'sheet' ? (
                 <div
@@ -281,7 +282,7 @@ function Power({ uuid, state }: { uuid: string; state: State | null }) {
                 </Plain>
             )}
             <Dialog open={asking !== null} onClose={() => setAsking(null)} title={asking ? t(`power.${asking}_ask`) : ''}>
-                <p className='cmdt-form'>{asking && t(`power.${asking}_help`)}</p>
+                <p ref={mark} className='cmdt-form'>{asking && t(`power.${asking}_help`)}</p>
                 <Dialog.Footer>
                     <Button className='cmdt-word' isSecondary color='grey' onClick={() => setAsking(null)}>
                         {t('cancel')}

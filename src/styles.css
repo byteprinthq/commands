@@ -182,9 +182,9 @@ body:has(:is(.arktl-save, .conff-bar, .webdom-save[data-changed], .rustt-save, .
 
 /* The end of a page stays reachable: the last row can always be scrolled above the button. */
 /* The room is made inside the page, not under it: a menu beside the page that stands still would be pushed up otherwise. */
-body:has(.cmdt-launch) main:not(:has(~ p:last-child)), body:has(.cmdt-launch) main ~ p:last-child { padding-block-end: 4.5rem; }
+body[data-commands-launch] main:not(:has(~ p:last-child)), body[data-commands-launch] main ~ p:last-child { padding-block-end: 4.5rem; }
 body:has(.cmdt-side-side) { padding-inline-end: var(--cmdt-room) !important; }
-body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !important; }
+body[data-commands-below] main { padding-block-end: var(--cmdt-room) !important; }
 
 /* Forms and lists */
 .cmdt-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
@@ -318,7 +318,7 @@ body:has(.cmdt-side-bottom) main { padding-block-end: var(--cmdt-room) !importan
 [dir='rtl'] .cmdt-links code { text-align: right; }
 
 /* The panel lays its dialogs out from left to right. Around Arabic words they run the other way. */
-[data-ui='dialog']:has(.cmdt-form[dir='rtl']) { direction: rtl; text-align: right; }
-[data-ui='dialog']:has(.cmdt-form[dir='rtl']) :is([data-part='content'], [data-part='heading'], [data-part='title'], .cmdt-form) { text-align: right; }
-[data-ui='dialog']:has(.cmdt-form[dir='rtl']) [data-part='title'] { padding-inline: 0 2.75rem; }
-[data-ui='dialog']:has(.cmdt-form[dir='rtl']) [data-part='close'] { right: auto; left: 0; }
+[role='dialog'][data-commands][data-commands='rtl'] { direction: rtl; text-align: right; }
+[role='dialog'][data-commands][data-commands='rtl'] :is([data-part='content'], [data-part='heading'], [data-part='title'], .cmdt-form) { text-align: right; }
+[role='dialog'][data-commands][data-commands='rtl'] [data-part='title'] { padding-inline: 0 2.75rem; }
+[role='dialog'][data-commands][data-commands='rtl'] [data-part='close'] { right: auto; left: 0; }

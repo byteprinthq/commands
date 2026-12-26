@@ -5,6 +5,7 @@ import { useId, useRef, useState } from 'react';
 import IconPicker from './IconPicker';
 import Plain from './output/Plain';
 import { apart, useWords } from './words';
+import { mark } from './mark';
 
 interface Link {
     id: number;
@@ -102,7 +103,7 @@ export default function Links() {
                 )}
                 {editing && data && <Edit key={editing.id ?? 'new'} fresh={editing.id === null} start={editing.start} eggs={data.eggs} busy={save.isPending} wrong={save.error ? problem(save.error) : null} onClose={() => setEditing(null)} onSave={(what) => save.mutate({ id: editing.id, what })} />}
                 <Dialog open={dropping !== null} onClose={() => setDropping(null)} title={t('manage.delete')}>
-                    <p dir={dir} className='cmdt-form'>{dropping && t('links.delete_ask', { name: apart(dropping.name) })}</p>
+                    <p dir={dir} ref={mark} className='cmdt-form'>{dropping && t('links.delete_ask', { name: apart(dropping.name) })}</p>
                     <Dialog.Footer>
                         <Button className='cmdt-word' isSecondary color='grey' onClick={() => setDropping(null)}>
                             {t('cancel')}
@@ -150,6 +151,7 @@ function Edit({ fresh, start, eggs, busy, wrong, onSave, onClose }: EditProps) {
             <form
                 id={`${id}-link`}
                 dir={dir}
+                ref={mark}
                 className='cmdt-form'
                 onSubmit={(event) => {
                     event.preventDefault();
