@@ -1,6 +1,5 @@
 import { PageHeading, ServerContentBlock, useCurrentServerRequired } from '@pterodactyl/sdk';
 import { serverPath } from './api';
-import Credit from './Credit';
 import Manage from './Manage';
 import { useWords } from './words';
 
@@ -13,7 +12,6 @@ export default function Page() {
                 <PageHeading title={t('title')} description={t('about')} />
                 <Manage path={serverPath(uuid)} scopes={['server', 'mine', 'egg']} />
             </div>
-            <Credit />
         </ServerContentBlock>
     );
 }

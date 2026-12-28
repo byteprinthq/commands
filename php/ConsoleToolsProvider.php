@@ -19,6 +19,7 @@ final class ConsoleToolsProvider extends ExtensionProvider
 {
     public function boot(): void
     {
+        Named::orStop($this->id(), $this->extensionPath());
         $this->loadExtensionTranslations();
         $loader = $this->app->make('translator')->getLoader();
         if ($loader instanceof \Illuminate\Translation\FileLoader) {

@@ -2,7 +2,7 @@
 
 A console that is pleasant to use: your own buttons for commands, a line that knows the game, a search, and a small console on every page of the server.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The console of a server with quick command buttons below it](art/page.webp)
 
@@ -115,15 +115,15 @@ Without Plans nothing changes.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/commands/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/commands/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/commands
+    blx install https://github.com/bloxent/commands
 
 Commands with pauses need the panel's queue worker, which a normal installation already has. A pause lasts at least as long as you wrote, and longer when the worker is busy.
 
@@ -161,7 +161,7 @@ The right is checked again before each command of a row, also when the row was s
 - Bedrock servers get no suggestions.
 - Lines from before you opened the page come from the node: at most the last 100, and without a time.
 - 200 buttons for each place, 20 commands in a button, 5 rows waiting on a server.
-- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/byteprinthq/languages); the pages of this extension do not.
+- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/bloxent/languages); the pages of this extension do not.
 
 ## What leaves your panel
 
@@ -169,7 +169,7 @@ Nothing. History, size, colours and hidden lines stay in the browser.
 
 ## Remove it
 
-    byp remove commands
+    blx remove commands
 
 This removes the extension, its settings and all quick commands, and the panel's own console is back. Export the ones you want to keep first. Lines in the activity log stay, and so do the settings each browser keeps for itself (keys that begin with `cmdt:`).
 
@@ -178,13 +178,13 @@ When you switched it off first, the panel does not tell it that it is being remo
 ## Build it yourself
 
     npm install
-    byp dev
+    blx dev
 
 `npx vitest run tests` tests the output, `tests/panel.php` everything on a real panel.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -198,3 +198,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are
+- The line "Bloxent by Zrzur" stands on every page of this extension and has to stay: without it the extensions of Bloxent stop until it is back. The panel goes on, and nothing is deleted or sent
+- A fingerprint of its own shows that the extension is ours
+
 ## 1.1.2
 
 - The small console opens from the menu of the server. Its button no longer lies on top of the page, and on a phone it is only as large as its icon

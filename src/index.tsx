@@ -5,6 +5,7 @@ import { limits } from './output/limits';
 import { useOpen } from './plans';
 import { forgetHistories, sideOn } from './prefs';
 import Side from './Side';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ config, views, slots, screens }) {
@@ -21,8 +22,8 @@ export default definePterodactylExtension({
         if (location.pathname.startsWith('/server/')) console().catch(() => undefined);
         slots.register('server.navigation.after', Side);
         slots.register('server.console.before', Held);
-        screens.register('main', () => import('./Page'), { visible: ({ server }) => useOpen('commands', server) });
-        screens.register('egg', () => import('./EggPage'));
-        screens.register('links', () => import('./Links'));
+        screens.register('main', named(() => import('./Page')), { visible: ({ server }) => useOpen('commands', server) });
+        screens.register('egg', named(() => import('./EggPage')));
+        screens.register('links', named(() => import('./Links')));
     },
 });

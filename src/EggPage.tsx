@@ -1,6 +1,5 @@
 import { useCurrentResource } from '@pterodactyl/sdk';
 import { eggPath } from './api';
-import Credit from './Credit';
 import Manage from './Manage';
 import { useWords } from './words';
 
@@ -14,7 +13,6 @@ export default function EggPage() {
             <p className='cmdt-help cmdt-lead'>{t('egg.about')}</p>
             {(window as unknown as { SiteConfiguration?: { extensions?: { id: string }[] } }).SiteConfiguration?.extensions?.some((one) => one.id === 'plans') && <p className='cmdt-help'>{t('egg.plans')}</p>}
             <Manage path={eggPath(resource.resource.attributes.id)} scopes={['egg']} />
-            <Credit />
         </div>
     );
 }
