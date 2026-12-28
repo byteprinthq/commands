@@ -22,7 +22,7 @@ Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/bytep
 
 **The output.** Search with next and previous, only warnings and errors, your own words in colour, lines hidden by a pattern (it says how many, and whether the search found something in them), times, size of the letters, copying without colour codes, full screen. It stops following when you scroll up, and "Jump to the end" brings you back.
 
-**The small console.** A button in the corner of every page of a server, or Ctrl and the key to the left of 1. Move it, make it larger, dock it to the side or the bottom. It has the state and the power buttons and remembers its place. Its button steps aside while you scroll down, and everybody can switch it off in the display settings of the console. On a phone it is a sheet from below. It listens to the connection the panel already has and opens none of its own.
+**The small console.** A row in the menu of every page of a server, or Ctrl and the key to the left of 1. Move it, make it larger, dock it to the side or the bottom. It has the state and the power buttons and remembers its place. It never lies on the page until you open it, and everybody can switch it off in the display settings of the console. On a phone a small button in the corner opens it as a sheet from below; the button steps aside while you scroll down. It listens to the connection the panel already has and opens none of its own.
 
 ## Every feature in pictures
 

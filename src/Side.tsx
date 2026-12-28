@@ -1,7 +1,8 @@
 import { Button, cn, Dialog, http, Portal, Spinner, useCurrentServer, usePanelLocation, useSendServerPower, useServerPermission, type SdkServer } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import { Minus, Octagon, PanelBottom, PanelRight, PictureInPicture2, Play, RotateCw, Square } from 'lucide-react';
+import { Minus, Octagon, PanelBottom, PanelRight, PictureInPicture2, Play, RotateCw, Square, SquareTerminal } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { serverPath, useCommands, usePowerState, type State } from './api';
 import Plain from './output/Plain';
 import { useOpen, useSaid } from './plans';
@@ -79,18 +80,65 @@ export default function Side({ data }: { data?: SdkServer }) {
 
     if (!here || !t('side.title')) return null;
     return (
-        <Portal>
-            {place.open ? (
-                <Window uuid={attributes.uuid} name={attributes.name} place={place} change={change} />
-            ) : (
-                <Launch uuid={attributes.uuid} onOpen={() => change((now) => ({ ...now, open: true }))} />
+        <>
+            <Launch uuid={attributes.uuid} open={place.open} onPress={() => change((now) => ({ ...now, open: !now.open }))} />
+            {place.open && (
+                <Portal>
+                    <Window uuid={attributes.uuid} name={attributes.name} place={place} change={change} />
+                </Portal>
             )}
-        </Portal>
+        </>
     );
 }
 
-/** The page keeps room for this button at its end (styles.css). While somebody scrolls down it steps aside. */
-function Launch({ uuid, onOpen }: { uuid: string; onOpen: () => void }) {
+/**
+ * On a computer it is one more row of the server's menu, so it never lies on the page. A phone folds that menu away: there it is a small button at the
+ * edge, for which the page keeps room at its end (styles.css), and which steps aside while somebody scrolls down.
+ */
+function Launch({ uuid, open, onPress }: { uuid: string; open: boolean; onPress: () => void }) {
+    const { t } = useWords();
+    const wide = useWide();
+    const seat = useRef<HTMLSpanElement>(null);
+    // A menu of icons only has no room for a word. Roost keeps a seat in its own for that, and shows the other additions above the page.
+    const [narrow, setNarrow] = useState(false);
+    const [rail, setRail] = useState<Element | null>(null);
+    useEffect(() => setRail(document.querySelector('.roost-rail-seat')), []);
+    useEffect(() => {
+        const menu = seat.current?.parentElement;
+        if (!wide || !menu) return;
+        const look = new ResizeObserver(() => setNarrow(menu.clientWidth > 0 && menu.clientWidth < 96));
+        look.observe(menu);
+        return () => look.disconnect();
+    }, [wide]);
+    if (!wide) return open ? null : <Portal><Small uuid={uuid} onOpen={onPress} /></Portal>;
+    const tight = narrow || rail !== null;
+    const row = (
+        <button type='button' className={cn('cmdt-row-menu', rail && 'roost-item')} data-narrow={tight || undefined} aria-pressed={open} aria-label={t('side.name')} title={t('side.open_keys')} onClick={onPress}>
+            <SquareTerminal aria-hidden />
+            {!tight && <span>{t('side.name')}</span>}
+            <Dot uuid={uuid} />
+        </button>
+    );
+    return (
+        <span ref={seat} className='cmdt-seat'>
+            {rail ? createPortal(row, rail) : row}
+        </span>
+    );
+}
+
+const WIDE = '(min-width: 64rem)';
+function useWide() {
+    const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
+    useEffect(() => {
+        const media = matchMedia(WIDE);
+        const changed = () => setWide(media.matches);
+        media.addEventListener('change', changed);
+        return () => media.removeEventListener('change', changed);
+    }, []);
+    return wide;
+}
+
+function Small({ uuid, onOpen }: { uuid: string; onOpen: () => void }) {
     const { t } = useWords();
     useEdge();
     const [away, setAway] = useState(false);
@@ -110,9 +158,9 @@ function Launch({ uuid, onOpen }: { uuid: string; onOpen: () => void }) {
         return () => removeEventListener('scroll', scrolled, { capture: true });
     }, []);
     return (
-        <button ref={launched} type='button' className='cmdt-launch' data-away={away || undefined} title={t('side.open_keys')} onClick={onOpen}>
+        <button ref={launched} type='button' className='cmdt-launch' data-away={away || undefined} aria-label={t('side.name')} title={t('side.open_keys')} onClick={onOpen}>
+            <SquareTerminal aria-hidden />
             <Dot uuid={uuid} />
-            {t('side.title')}
         </button>
     );
 }
@@ -186,7 +234,7 @@ function Window({ uuid, name, place, change }: WindowProps) {
     const width = between(320, now.width, innerWidth - 16);
     const height = between(220, now.height, innerHeight - 16);
     const style = {
-        float: { insetInlineStart: between(8, now.x, innerWidth - width - 8), insetBlockEnd: between(8, now.y, innerHeight - height - 8), width, height },
+        float: { insetInlineStart: `max(${between(8, now.x, innerWidth - width - 8)}px, min(var(--cmdt-menu, 0px) + 8px, 100vw - ${width + 8}px))`, insetBlockEnd: between(8, now.y, innerHeight - height - 8), width, height },
         side: { width: side },
         bottom: { height: low },
         sheet: { height: `${now.sheet * 100}dvh` },

@@ -144,7 +144,7 @@ return [
         'times' => 'Mostrar cuándo llegó cada línea',
         'times_help' => 'Las líneas anteriores a abrir la página no tienen hora.',
         'side' => 'Consola pequeña en las otras páginas',
-        'side_help' => 'Desactivado: sin botón en la esquina ni tecla. Este ajuste sigue siempre en la página de la consola del servidor.',
+        'side_help' => 'Desactivado: sin línea en el menú ni tecla. Este ajuste sigue siempre en la página de la consola del servidor.',
         'game' => 'Sugerir comandos de',
         'game_auto' => 'El juego de este servidor, :name',
         'game_unknown' => 'No se conoce el juego de este servidor',
@@ -265,6 +265,7 @@ return [
         'add_other' => 'Añadir :count comandos',
     ],
     'side' => [
+        'name' => 'Consola pequeña',
         'title' => 'Consola',
         'open_keys' => 'Abrir la consola aquí (Ctrl y la tecla a la izquierda del 1)',
         'close' => 'Guardar',

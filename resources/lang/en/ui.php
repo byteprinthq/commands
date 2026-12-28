@@ -144,7 +144,7 @@ return [
         'times' => 'Show when each line came',
         'times_help' => 'Lines from before you opened the page have no time.',
         'side' => 'Small console on the other pages',
-        'side_help' => 'Off: no button in the corner and no key for it. The console page of a server always has this switch.',
+        'side_help' => 'Off: no row in the menu and no key for it. The console page of a server always has this switch.',
         'game' => 'Suggest commands from',
         'game_auto' => 'The game of this server, :name',
         'game_unknown' => 'The game of this server is not known',
@@ -265,6 +265,7 @@ return [
         'add_other' => 'Add :count commands',
     ],
     'side' => [
+        'name' => 'Small console',
         'title' => 'Console',
         'open_keys' => 'Open the console here (Ctrl and the key to the left of 1)',
         'close' => 'Put away',

@@ -144,7 +144,7 @@ return [
         'times' => 'Afficher l’heure de chaque ligne',
         'times_help' => 'Les lignes arrivées avant l’ouverture de la page n’ont pas d’heure.',
         'side' => 'Petite console sur les autres pages',
-        'side_help' => 'Désactivé : ni bouton dans le coin ni raccourci. Ce réglage reste toujours sur la page de la console d’un serveur.',
+        'side_help' => 'Désactivé : ni ligne dans le menu ni raccourci. Ce réglage reste toujours sur la page de la console d’un serveur.',
         'game' => 'Suggérer les commandes de',
         'game_auto' => 'Le jeu de ce serveur, :name',
         'game_unknown' => 'Le jeu de ce serveur est inconnu',
@@ -265,6 +265,7 @@ return [
         'add_other' => 'Ajouter :count commandes',
     ],
     'side' => [
+        'name' => 'Petite console',
         'title' => 'Console',
         'open_keys' => 'Ouvrir la console ici (Ctrl et la touche à gauche du 1)',
         'close' => 'Ranger',

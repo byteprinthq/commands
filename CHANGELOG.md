@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- The small console opens from the menu of the server. Its button no longer lies on top of the page, and on a phone it is only as large as its icon
+- The small console opens beside the menu, not on it
+- At the bottom of our own pages stands whose work this is
+
 ## 1.1.1
 
 - Pages of the panel answer sooner on slower computers: the look of our dialogs no longer makes the browser work out the whole page again after every small change, also while no dialog is open

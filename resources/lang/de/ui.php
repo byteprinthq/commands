@@ -144,7 +144,7 @@ return [
         'times' => 'Zeigen, wann jede Zeile kam',
         'times_help' => 'Zeilen von vor dem Öffnen der Seite haben keine Zeit.',
         'side' => 'Kleine Konsole auf den anderen Seiten',
-        'side_help' => 'Aus: kein Knopf in der Ecke und keine Taste dafür. Auf der Konsolenseite eines Servers steht dieser Schalter immer.',
+        'side_help' => 'Aus: keine Zeile im Menü und keine Taste dafür. Auf der Konsolenseite eines Servers steht dieser Schalter immer.',
         'game' => 'Befehle vorschlagen aus',
         'game_auto' => 'Das Spiel dieses Servers, :name',
         'game_unknown' => 'Das Spiel dieses Servers ist nicht bekannt',
@@ -265,6 +265,7 @@ return [
         'add_other' => ':count Befehle hinzufügen',
     ],
     'side' => [
+        'name' => 'Kleine Konsole',
         'title' => 'Konsole',
         'open_keys' => 'Konsole hier öffnen (Strg und die Taste links neben der 1)',
         'close' => 'Wegklappen',
